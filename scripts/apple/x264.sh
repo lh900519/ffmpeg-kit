@@ -3,6 +3,12 @@
 # SET BUILD OPTIONS
 ASM_OPTIONS=""
 DEBUG_OPTIONS=""
+OPENCL_OPTIONS=()
+# iOS does not expose the OpenCL framework loaded by x264's Darwin code.
+if [[ ${FFMPEG_KIT_BUILD_TYPE} == "ios" ]]; then
+  OPENCL_OPTIONS+=(--disable-opencl)
+fi
+
 case ${ARCH} in
 i386 | x86-64*)
   ASM_OPTIONS="--disable-asm"
@@ -40,6 +46,7 @@ ${SED_INLINE} 's/\-arch arm64//g' "${BASEDIR}"/src/"${LIB_NAME}"/configure 1>>"$
   --sysroot=${SDK_PATH} \
   --enable-static \
   --disable-cli \
+  "${OPENCL_OPTIONS[@]}" \
   ${ASM_OPTIONS} \
   ${DEBUG_OPTIONS} \
   --host="${HOST}" || return 1

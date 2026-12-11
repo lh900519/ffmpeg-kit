@@ -17,7 +17,7 @@
  * along with FFmpegKit.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#import "FFmpegKitFlutterPlugin.h"
+#import "include/ffmpeg_kit_flutter_min_gpl/FFmpegKitFlutterPlugin.h"
 
 #import <ffmpegkit/FFmpegKitConfig.h>
 

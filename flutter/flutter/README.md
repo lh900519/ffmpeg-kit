@@ -31,12 +31,21 @@
 
 ### 2. Installation
 
-Add `ffmpeg_kit_flutter` as a dependency in your `pubspec.yaml file`.
+Add `ffmpeg_kit_flutter_min_gpl` as a dependency in your app's `pubspec.yaml`. For a local checkout,
+set the path relative to your app:
 
 ```yaml
 dependencies:
-  ffmpeg_kit_flutter: 6.0.3
+  ffmpeg_kit_flutter_min_gpl:
+    path: ../ffmpeg-kit/flutter/flutter
 ```
+
+This fork's `ffmpeg_kit_flutter_min_gpl` plugin supports Swift Package Manager and CocoaPods on iOS and macOS.
+SwiftPM uses the bundled `min-gpl` XCFrameworks. The Swift packages declare iOS 13 and macOS 10.15 as their
+minimum deployment targets. Your Xcode version can require higher targets. The plugin requires Flutter 3.41 and
+Dart 3.11 or later. Flutter 3.44 enables SwiftPM by default. CocoaPods users can still select a subspec.
+See the [Flutter SwiftPM app guide](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers)
+for app setup.
 
 #### 2.1 Packages
 

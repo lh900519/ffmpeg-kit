@@ -47,7 +47,12 @@ For each platform, require exactly the eight frameworks already used by the plug
 
 ## Replacement and rollback
 
-After both builds and validations pass, copy the complete `prebuilt/bundle-apple-xcframework-ios/` and `prebuilt/bundle-apple-xcframework-macos/` output sets into the plugin's iOS and macOS `Frameworks/ffmpeg-kit-*-min-gpl/` directories. Replace the full eight-framework directory for each platform so simulator and Catalyst slices cannot be dropped. Before replacement, save both existing directories outside the checkout. To roll back, restore those saved directories wholesale and rerun the framework/archive checks.
+After both builds and validations pass, copy the complete output sets into the directories shared by CocoaPods and SwiftPM:
+
+- From `prebuilt/bundle-apple-xcframework-ios/` to `flutter/flutter/ios/ffmpeg_kit_flutter_min_gpl/Frameworks/ffmpeg-kit-ios-min-gpl/`.
+- From `prebuilt/bundle-apple-xcframework-macos/` to `flutter/flutter/macos/ffmpeg_kit_flutter_min_gpl/Frameworks/ffmpeg-kit-macos-min-gpl/`.
+
+Replace the full eight-framework directory for each platform so simulator and Catalyst slices cannot be dropped. Before replacement, save both existing directories outside the checkout. To roll back, restore those saved directories wholesale and rerun the framework/archive checks.
 
 The application remains on its pinned Git dependency until the rebuilt artifacts have been delivered in a fixed fork commit or tag. A local `path:` dependency is only for app integration validation.
 
